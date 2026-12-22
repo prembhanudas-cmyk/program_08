@@ -1,0 +1,113 @@
+
+mongosh
+
+use company
+
+db.createCollection("catalog")
+
+db.catalog.insertMany([
+{
+    item_id: "A001",
+    name: "Classic Leather Backpack",
+    description: "Durable leather backpack for daily travel and work.",
+    tags: ["leather", "backpack", "travel"],
+    price: 120,
+    in_stock: true
+},
+{
+    item_id: "A002",
+    name: "Ergonomic Office Chair",
+    description: "Comfortable office chair with back support.",
+    tags: ["office", "chair", "comfort"],
+    price: 280,
+    in_stock: false
+},
+{
+    item_id: "A003",
+    name: "Cotton T-Shirt",
+    description: "Soft and durable cotton t-shirt for daily use.",
+    tags: ["cotton", "tshirt", "clothing"],
+    price: 25,
+    in_stock: true
+},
+{
+    item_id: "A004",
+    name: "Wireless Headphones",
+    description: "Wireless headphones with clear sound quality.",
+    tags: ["headphones", "wireless", "music"],
+    price: 90,
+    in_stock: true
+},
+{
+    item_id: "A005",
+    name: "Travel Laptop Bag",
+    description: "Durable laptop bag for office and travel.",
+    tags: ["laptop", "bag", "travel"],
+    price: 75,
+    in_stock: true
+},
+{
+    item_id: "A006",
+    name: "Smart Watch",
+    description: "Digital smart watch with fitness tracking.",
+    tags: ["watch", "fitness", "digital"],
+    price: 150,
+    in_stock: false
+},
+{
+    item_id: "A007",
+    name: "Running Shoes",
+    description: "Comfortable sports shoes for running and walking.",
+    tags: ["shoes", "sports", "running"],
+    price: 65,
+    in_stock: true
+},
+{
+    item_id: "A008",
+    name: "Leather Wallet",
+    description: "Premium leather wallet with multiple compartments.",
+    tags: ["leather", "wallet", "accessories"],
+    price: 40,
+    in_stock: true
+}
+])
+
+db.catalog.find()
+
+db.catalog.countDocuments()
+
+db.catalog.createIndex({
+    name: "text",
+    description: "text",
+    tags: "text"
+})
+
+db.catalog.aggregate([
+    {
+        $match: {
+            $text: {
+                $search: "durable backpack"
+            }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            name: 1,
+            price: 1,
+            score: { $meta: "textScore" }
+        }
+    }
+])
+
+db.catalog.find({
+    $text: {
+        $search: "leather"
+    }
+})
+
+db.catalog.deleteMany({})
+
+db.catalog.find()
+
+db.catalog.countDocuments()
